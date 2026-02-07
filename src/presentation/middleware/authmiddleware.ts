@@ -38,7 +38,7 @@ export const authenticate = (
     (req as AuthenticatedRequest).user = {
       id: decoded.userId,
       email: decoded.email,
-      role: decoded.role || "user",
+      // role: decoded.role || "user",
     };
 
     next();
@@ -62,7 +62,7 @@ export const authenticateRefreshToken = (
     (req as AuthenticatedRequest).user = {
       id: decoded.userId,
       email: decoded.email,
-      role: decoded.role || "user",
+      // role: decoded.role || "user",
     };
 
     next();
@@ -89,7 +89,7 @@ export const optionalAuthenticate = (
       (req as AuthenticatedRequest).user = {
         id: decoded.userId,
         email: decoded.email,
-        role: decoded.role || "user",
+        // role: decoded.role || "user",
       };
     }
 
@@ -103,17 +103,12 @@ export const optionalAuthenticate = (
 /**
  * Role-based authorization middleware
  */
-export const authorize = (...allowedRoles: string[]) => {
+export const authorize = () => {
   return (req: Request, _res: Response, next: NextFunction): void => {
     const user = (req as AuthenticatedRequest).user;
 
     if (!user) {
       next(new UnauthorizedError("Authentication required"));
-      return;
-    }
-
-    if (!allowedRoles.includes(user.role)) {
-      next(new UnauthorizedError("Insufficient permissions"));
       return;
     }
 
