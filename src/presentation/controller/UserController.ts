@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { CreateUserUseCase } from "../../application/user-cases/CreateUserUseCase";
-import { LoginUserUseCase } from "../../application/user-cases/LoginUserUseCase";
+import { CreateUserUseCase } from "../../application/user-cases/auth/CreateUserUseCase";
+import { LoginUserUseCase } from "../../application/user-cases/auth/LoginUserUseCase";
 // import { GetUserUseCase } from "../../application/user-cases/GetUserUseCase";
 // import { UpdateUserUseCase }
 // import { DeleteUserUseCase }

@@ -1,8 +1,8 @@
-import { User } from "../../domain/entities/User";
-import { IUserRepository } from "../../domain/repositories/IUserRepositories";
-import { ConflictError } from "../../domain/errors/BaseError";
-import { CreateUserDTO, UserResponseDTO } from "../dto/UserDTO";
-import { logger, PasswordHasher } from "../../shared/utils";
+import { User } from "../../../domain/entities/User";
+import { IUserRepository } from "../../../domain/repositories/IUserRepositories";
+import { ConflictError } from "../../../domain/errors/BaseError";
+import { CreateUserDTO, UserResponseDTO } from "../../dto/UserDTO";
+import { logger, PasswordHasher } from "../../../shared/utils";
 
 export class CreateUserUseCase {
   constructor(private userRepository: IUserRepository) {}

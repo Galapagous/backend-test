@@ -1,6 +1,6 @@
-import { NotFoundError } from "../../domain/errors/BaseError";
-import { IUserRepository } from "../../domain/repositories/IUserRepositories";
-import { UserResponseDTO } from "../dto/UserDTO";
+import { NotFoundError } from "../../../domain/errors/BaseError";
+import { IUserRepository } from "../../../domain/repositories/IUserRepositories";
+import { UserResponseDTO } from "../../dto/UserDTO";
 
 export class GetUserUseCase {
   constructor(private userRepository: IUserRepository) {}
