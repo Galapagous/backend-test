@@ -6,6 +6,8 @@ import { createUserRoutes } from "./presentation/routes/userRoutes";
 import { errorHandler } from "./presentation/middleware/errorHandler";
 import { UserController } from "./presentation/controller/UserController";
 import { logger } from "./shared/utils";
+import { PostController } from "./presentation/controller/PostController";
+import { createPostRoutes } from "./presentation/routes/postRoute";
 
 dotenv.config();
 
@@ -44,7 +46,9 @@ class App {
 
     // API routes
     const userController = container.resolve<UserController>("UserController");
+    const postController = container.resolve<PostController>("PostController");
     this.app.use("/api/auth", createUserRoutes(userController));
+    this.app.use("/api/posts", createPostRoutes(postController));
   }
 
   private setupErrorHandling(): void {

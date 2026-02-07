@@ -18,7 +18,7 @@ export class SlugGenerator {
   static async generateUnique(
     title: string,
     checkUniqueness: (slug: string) => Promise<boolean>,
-    excludeId?: string,
+    // excludeId?: string,
   ): Promise<string> {
     let slug = this.generate(title);
     let counter = 1;
